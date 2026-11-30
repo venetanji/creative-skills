@@ -5,6 +5,12 @@ description: Shared toolkit for building per-shot reference images (anchors) and
 
 # storyboard
 
+For FLUX 3 Image/Klein anchor authoring, read the
+[model-specific guide](../comfyui/references/flux3-prompt-guide.md) first.
+The Flux2 CLI recipes below retain their existing runtime contract; prompting
+guidance does not add a FLUX 3 backend. Reuse the canonical graph package when
+an explicitly supported caller selects another model.
+
 Shared foundation for turning a recurring character + a scene description
 into a **scene-specific anchor image** that LTX ia2v / flf2v / multiguide
 can consume. Music-video and drama-video both delegate their anchor

@@ -24,6 +24,11 @@ automatically compatible, and no global LTX-2.5 default is promoted.
 
 # Music Video Skill
 
+For FLUX 3 anchors or video prompts, read the
+[FLUX 3 authoring guide](../comfyui/references/flux3-prompt-guide.md).
+Its model-specific reference, caption and audio guidance does not change the
+local LTX/H3 runtime or select a new backend for the workflow below.
+
 Author a YAML spec → run one command → get a full music video.
 
 ## The loop

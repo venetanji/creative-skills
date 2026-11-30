@@ -1,5 +1,5 @@
 {
-  "maintained_utc_date": "2026-10-02",
+  "maintained_utc_date": "2026-11-30",
   "records": [
     {
       "model": "ltx25",
@@ -261,6 +261,114 @@
       "sha256": "0d6d9491ed69cddb64c930518747a9048ef573720daa4fd99d587204f3d48312",
       "bytes": 7402,
       "evidence_file": "h3/alibaba-pai--README.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_summary.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:31:36.010662+00:00",
+      "sha256": "a5d4f4e8a1012640084b23461e0407ea6c7cfa4d6518d3ad42bf6eec81cba331",
+      "bytes": 2771,
+      "evidence_file": "flux3/prompting_summary.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_unified_basics.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.268362+00:00",
+      "sha256": "1c09297bdfeec812bfcc8c3d0842bd0a34e64611ff1a6ac70e0e3d17ed9a2adc",
+      "bytes": 6368,
+      "evidence_file": "flux3/prompting_unified_basics.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_unified_building.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.273297+00:00",
+      "sha256": "963197cd8aef5fff24708e196a5dcecf58d44a8d9069420b2d87d2142eb2c08e",
+      "bytes": 17622,
+      "evidence_file": "flux3/prompting_unified_building.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_unified_technical.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.273297+00:00",
+      "sha256": "c80e71663738372dcb56140378efe41cbd53474c588d9193f97ec8d2009ff8c1",
+      "bytes": 7651,
+      "evidence_file": "flux3/prompting_unified_technical.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_editing_overview.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.301132+00:00",
+      "sha256": "ddde1f197911038c696eac8bbd7b01770c0465c82ef6047fb42f62b5ae57f477",
+      "bytes": 3764,
+      "evidence_file": "flux3/prompting_editing_overview.md"
+    },
+    {
+      "model": "flux3-image",
+      "url": "https://docs.bfl.ml/guides/prompting_layout.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:42:22.375808+00:00",
+      "sha256": "ee9f1ffda6da6c66f075e092347d26a8506be510611c07a58da71ebbc8b9ba82",
+      "bytes": 4442,
+      "evidence_file": "flux3/prompting_layout.md"
+    },
+    {
+      "model": "flux3-video",
+      "url": "https://docs.bfl.ml/guides/prompting_video_overview.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.321102+00:00",
+      "sha256": "a03763e9e89f2fec696293eee67ee266182b48a1cefe4a83bbb330ed30a5cf8e",
+      "bytes": 11611,
+      "evidence_file": "flux3/prompting_video_overview.md"
+    },
+    {
+      "model": "flux3-video",
+      "url": "https://docs.bfl.ml/guides/prompting_video_text_to_video.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.489144+00:00",
+      "sha256": "03f1c26a310567b6d99ef1ddde777a2d6de0ad36796c39e11c9d58d5a6ad4f17",
+      "bytes": 14935,
+      "evidence_file": "flux3/prompting_video_text_to_video.md"
+    },
+    {
+      "model": "flux3-video",
+      "url": "https://docs.bfl.ml/guides/prompting_video_image_to_video.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.508092+00:00",
+      "sha256": "8b85cd7688afd9e7ccc8f6a41f00f785a170e54a808c311aea3146e2e95f1d5a",
+      "bytes": 10286,
+      "evidence_file": "flux3/prompting_video_image_to_video.md"
+    },
+    {
+      "model": "flux3-video",
+      "url": "https://docs.bfl.ml/guides/prompting_video_editing.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.543205+00:00",
+      "sha256": "edab6e37a424c73d1faaf8e9f02e52ab6d3215d38193483b9372fb19a26536a0",
+      "bytes": 6875,
+      "evidence_file": "flux3/prompting_video_editing.md"
+    },
+    {
+      "model": "flux3-video",
+      "url": "https://docs.bfl.ml/guides/prompting_video_audio.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:32:00.512879+00:00",
+      "sha256": "6352585a9064f8b51ca1a7db1571411d75f951cce6d72cc8230f3e07050d369f",
+      "bytes": 14428,
+      "evidence_file": "flux3/prompting_video_audio.md"
+    },
+    {
+      "model": "flux3-image-klein",
+      "url": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+      "revision": "rolling official documentation; SHA256 snapshot",
+      "accessed_utc": "2026-11-30T18:34:30.476136+00:00",
+      "sha256": "4a90523063355ca51286979b66afc19efcbf99237a7f07ab04a2531a3af8705b",
+      "bytes": 13526,
+      "evidence_file": "flux3/flux3_image_klein.md"
     }
   ],
   "local_evidence": [

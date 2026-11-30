@@ -10,6 +10,11 @@ automatically compatible, and no global LTX-2.5 default is promoted.
 
 # drama-video
 
+For FLUX 3 anchors or video/dialogue prompts, read the
+[FLUX 3 authoring guide](../comfyui/references/flux3-prompt-guide.md).
+Keep its generated-speech and edit semantics distinct from this workflow's
+externally supplied dialogue/audio; the reference does not select a backend.
+
 A narrative-first sibling to `music-video`. The primary axis is
 **dialogue** — you author lines with pauses, generate them through
 ElevenLabs (along with an ambience bed), and cut shots against the

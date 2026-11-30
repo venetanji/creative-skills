@@ -1,5 +1,11 @@
 # Prompting Guide — Anchors & Keyframes
 
+This retained playbook describes the local Flux2 recipes and their observed
+regressions. For FLUX 3 Image/Klein and FLUX 3 video authoring, start with the
+[official-source FLUX 3 guide](../../comfyui/references/flux3-prompt-guide.md).
+Its API controls, caption stage and reference contract differ; the negative
+tags, eight-step advice and reference heuristics below are not FLUX 3 defaults.
+
 This is the hard-learned playbook for producing consistent, on-model
 anchor frames and keyframe sequences. Every rule in here came from a
 specific regression; ignoring a rule tends to reproduce the original

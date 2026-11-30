@@ -1,12 +1,14 @@
-# Model-specific video prompting
+# Model-specific image and video prompting
 
-Maintained 2026-10-02. This is a source-backed writing reference, not a render
+Maintained 2026-12-01 HKT. This is a source-backed writing reference, not a render
 scheduler, model installer or permission to change a tested sampling recipe.
 
 ## Choose the actual model and conditioning mode
 
 | Model / mode | Read before composing | Do not substitute |
 | --- | --- | --- |
+| FLUX 3 Image API / Klein | [FLUX 3 guide](flux3-prompt-guide.md), image/reference/caption sections | Flux2 negative tags, legacy reference heuristics or full Image API fields applied to local Klein |
+| FLUX 3 Video / Video Edit API | [FLUX 3 guide](flux3-prompt-guide.md), video/edit/audio sections | H3 labels/frame rules, LTX control movies or an assumed local FLUX video deployment |
 | LTX-2.5 | [2.5 guide](ltx-25-prompt-guide.md) | H3 fields or the legacy 2.3 cheatsheet |
 | Native H3 base / FL8 first frame | [H3 guide](minimax-h3-prompt-guide.md), base section | Hailuo API advice or REF field grammar |
 | Native H3 REF20 semantic images | [H3 guide](minimax-h3-prompt-guide.md), reference section | Ordinary I2V or an LTX Ingredients sheet |
@@ -25,8 +27,10 @@ CLI/Easel feature; a successful decode does not prove identity or control fideli
    reference labels to real admitted inputs; never invent conditioning with text.
 3. Inspect the actual anchor/reference at target aspect. Check proportions,
    perspective, crop, scene lighting and unwanted reference-background content.
-4. Keep a bounded submission budget and check both backend queue lists empty
-   immediately before each POST. No automatic reroll or model fallback.
+4. For direct ComfyUI, reuse its existing queue/admission guard before a POST.
+   For API jobs, retain the actual acceptance receipt and returned polling URL.
+   Manual Discord trials retain model/prompt/reference/output provenance;
+   they do not create API receipts. No automatic reroll or model fallback.
 5. Review native frames and sound against the intention. Separate technical
    success, appearance, camera/control fidelity, audio synchronization and
    the user's acceptance. Correct a bad anchor before asking I2V to contradict it.
@@ -36,7 +40,8 @@ CLI/Easel feature; a successful decode does not prove identity or control fideli
 [Source records](model-prompting-sources.json) retain public URLs, immutable
 revisions when available, access timestamps and response SHA256s. The full
 reviewed snapshots are outside the repository in the retained task evidence
-`media/model-prompt-guides-20261002/{ltx25,h3}/`. Do not infer a reliable release
+`media/model-prompt-guides-20261002/{ltx25,h3}/`; reviewed FLUX 3 responses use
+`media/model-prompt-guides-20261201/flux3/`. Do not infer a reliable release
 date from contradictory page/search metadata; use revisions and access dates.
 
 Refresh the affected guide when its checkpoint, node/template, adapter recipe,
