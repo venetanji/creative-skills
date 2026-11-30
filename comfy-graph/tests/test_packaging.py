@@ -11,7 +11,7 @@ import pytest
 
 
 def inspect_wheel(path, families):
-    modules = {'__init__.py', 'graph.py', 'ltx_profiles.py', 'minimax_h3.py'} | {family + '.py' for family in families - {'primitives'}}
+    modules = {'__init__.py', 'graph.py', 'flux3.py', 'ltx_profiles.py', 'minimax_h3.py'} | {family + '.py' for family in families - {'primitives'}}
     prefix = 'creative_comfy_graph-0.1.0.dist-info/'
     allowed = {'creative_comfy_graph/' + name for name in modules} | {
         prefix + name for name in ('METADATA', 'WHEEL', 'RECORD', 'licenses/LICENSE')}
@@ -40,12 +40,13 @@ def inspect_sdist(path):
             assert member.isfile(), member.name
             relative = PurePosixPath(*p.parts[1:])
             files.add(str(relative))
-            assert (str(relative) in {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'RECOVERY.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO'} or
+            assert (str(relative) in {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'FLUX3-KLEIN.md', 'RECOVERY.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO'} or
                     (relative.parts[0] == 'src' and relative.suffix == '.py') or
                     (relative.parts[0] == 'tests' and relative.suffix in {'.py', '.json'})), member.name
             assert not any(part.startswith('.') or part == '__pycache__' for part in relative.parts)
-        assert {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO',
+        assert {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'FLUX3-KLEIN.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO',
                 'src/creative_comfy_graph/__init__.py', 'src/creative_comfy_graph/graph.py',
+                'src/creative_comfy_graph/flux3.py', 'tests/test_flux3.py', 'tests/fixtures/flux3_native_schema.json',
                 'tests/fixtures/api.json', 'tests/fixtures/graphs.json', 'tests/fixtures/errors.json'} <= files
         return archive.extractfile('creative_comfy_graph-0.1.0/LICENSE').read()
 
@@ -84,8 +85,9 @@ def test_packaging_artifact_driver_available():
                                     'src/creative_comfy_graph/media.png'])
 def test_packaging_rejects_unwanted_sdist_members(tmp_path, member):
     import io
-    required = {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO',
+    required = {'README.md', 'LTX-PROFILES.md', 'H3-PROFILE.md', 'FLUX3-KLEIN.md', 'LICENSE', 'pyproject.toml', 'PKG-INFO',
                 'src/creative_comfy_graph/__init__.py', 'src/creative_comfy_graph/graph.py',
+                'src/creative_comfy_graph/flux3.py', 'tests/test_flux3.py', 'tests/fixtures/flux3_native_schema.json',
                 'tests/fixtures/api.json', 'tests/fixtures/graphs.json', 'tests/fixtures/errors.json'}
 
     def archive_at(path, names):

@@ -11,6 +11,7 @@ or deployment is implied. The package contains:
 |---|---|
 | `creative_comfy_graph` | `NodeRef`, `WorkflowGraph`, `__version__` |
 | `creative_comfy_graph.flux2` | Flux2 text-to-image, reference edits, multi-prompt and angle builders |
+| `creative_comfy_graph.flux3` | Native FLUX.3 Klein text-to-image and ordered reference edits; qualified BF16/INT8 distilled graphs |
 | `creative_comfy_graph.tts` | Qwen speech and voice-clone builders |
 | `creative_comfy_graph.post` | Stem/transcription and concatenation graph builders |
 | `creative_comfy_graph.minimax_h3` | Experimental FL8 text/first-frame and REF20 semantic-image native generated AV builders (offline-only) |
@@ -34,6 +35,12 @@ graph.node("ExampleSink", source=source[0])
 print(graph.to_json())
 workflow = flux2_text_to_image("fixture", seed=42)
 ```
+
+FLUX.3 consumers use `flux3.flux3_text_to_image` and
+`flux3.flux3_multi_reference_edit`, with effective captions supplied by the caller.
+See [FLUX3-KLEIN.md](FLUX3-KLEIN.md) for native V3 ports, precision controls,
+admission bounds and the measured qualification scope. No second graph builder,
+prompt-expansion stage or runtime queue is needed in consumer adapters.
 
 Node IDs are zero-based strings. Only direct NodeRef inputs become links; nested
 references remain untouched. `to_dict()` copies the outer dictionary only.
