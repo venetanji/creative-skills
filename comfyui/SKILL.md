@@ -5,7 +5,7 @@ description: >
   when asked to create images, edit photos, generate videos, or run
   Flux/LTX2/Wan workflows, or extract animated human meshes with SAM 3D Body.
   Triggers on: generate an image, create a video, SAM 3D Body, motion capture,
-  Flux2, ComfyUI, text-to-image, image-to-image, image-to-video, scene
+  Flux2, MOSS image editing, ComfyUI, text-to-image, image-to-image, image-to-video, scene
   generation, TTS, voice clone, workflow, WebGL-generated spatial video guides,
   depth guidance, Union video control, Canny shape-to-prop guidance,
   first-frame stitching, and embedded video workflow provenance.
@@ -14,6 +14,17 @@ description: >
 # ComfyUI Skill
 
 Direct ComfyUI REST API access for image and video generation.
+
+## Native MOSS Image Editing
+
+For MOSS with image inputs, use the [native edit guide](references/moss-image-prompt-guide.md)
+and `moss-edit --image ... --prompt ...`; do not route to generic Flux2 `i2i` or
+the older HF MOSS text-only endpoint. The canonical graph is in
+`creative_comfy_graph.moss_image`, with the [model/runtime contract](../comfy-graph/MOSS-IMAGE.md).
+It requires ComfyUI 0.43.0+, SFT plus the edit LoRA, and one to four ordered references
+in both conditioning branches. Coordinate upgrades with the runtime owner.
+`dump moss-edit` is offline; qualify the selected backend before removing `dump`.
+For native 1080p, use an aligned 1920x1088 canvas, retain it and record the final 8-pixel crop.
 
 ## Python dependency provisioning
 

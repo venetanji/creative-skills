@@ -4,6 +4,7 @@
 Usage:
   python comfy_graph.py t2i   --prompt "a cat" [--notify-target discord:...]
   python comfy_graph.py i2i   --image photo.jpg --prompt "cat wearing hat"
+  python comfy_graph.py moss-edit --image photo.jpg --prompt "Change only the coat to red."
   python comfy_graph.py t2v   --prompt "a forest" --seconds 5
   python comfy_graph.py h3-ia2v --image photo.jpg --audio track.mp3 --prompt "..." --frames 124
   python comfy_graph.py i2v   --image photo.jpg --prompt "person walking"
@@ -140,23 +141,20 @@ def _parse_args(args):
     # Second pass: original --key value parsing on the leftover args,
     # overriding any value carried over from JSON.
     i = 0
+    cli_keys = set()
     while i < len(leftover):
         a = leftover[i]
         if a.startswith("--"):
             key = a[2:].replace("-", "_")
             if i + 1 < len(leftover) and not leftover[i + 1].startswith("--"):
                 val = leftover[i + 1]
-                if key in opts and not isinstance(opts[key], list):
-                    # Two CLI flags with the same name → list, matching
-                    # the original behaviour for multi-value flags.
-                    if i > 0 and any(
-                        leftover[j] == a for j in range(i)
-                    ):
-                        opts[key] = [opts[key], val]
-                    else:
-                        opts[key] = val
+                if key in cli_keys:
+                    if not isinstance(opts[key], list):
+                        opts[key] = [opts[key]]
+                    opts[key].append(val)
                 else:
                     opts[key] = val
+                    cli_keys.add(key)
                 i += 2
             else:
                 opts[key] = True
@@ -319,7 +317,29 @@ def _h_sam3d(opts, seed, prompt):
         detector_model=opts.get("detector_model", sam3d_body.DETECTOR_MODEL))
 
 
+def _h_moss_edit(opts, seed, prompt):
+    from creative_comfy_graph.moss_image import moss_image_edit
+    from ltx_profile import strict_upload
+    images = opts.get("image", opts.get("images", []))
+    if isinstance(images, str):
+        images = [images]
+    width = int(opts["width"]) if "width" in opts else None
+    height = int(opts["height"]) if "height" in opts else None
+    # Validate before any local-file upload, including reference count and canvas.
+    extra = {key: opts[key] for key in ("unet_name", "clip_name", "vae_name", "edit_lora_name", "negative_prompt") if key in opts}
+    settings = dict(width=width, height=height, seed=0 if seed is None else seed,
+                    steps=int(opts.get("steps", 30)), cfg=float(opts.get("cfg", 4.0)),
+                    reference_megapixels=None if opts.get("keep_reference_resolution") else float(opts.get("reference_megapixels", 1.0)),
+                    image_strength=float(opts.get("image_strength", 1.0)),
+                    filename_prefix=opts.get("prefix", "moss_image_edit"), **extra)
+    graph = moss_image_edit(images, prompt, **settings)
+    if DUMP_ONLY:
+        return graph
+    return moss_image_edit([strict_upload(image) for image in images], prompt, **settings)
+
+
 HANDLERS = {
+    "moss-edit": _h_moss_edit,
     "sam3d": _h_sam3d,
     "t2i": lambda opts, seed, prompt: flux2.flux2_text_to_image(
         prompt=prompt,
