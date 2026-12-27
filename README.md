@@ -66,6 +66,13 @@ body-prediction pipeline to produce an animated GLB plus an overlay video.
 See [`comfyui/references/sam3d-body.md`](comfyui/references/sam3d-body.md) for
 model downloads, memory controls, and offline/live tests.
 
+For static 3D assets, PBR materials, room and street geometry, see the
+[image-to-3D and scene workflow guide](comfyui/references/image-to-3d.md).
+It covers native ComfyUI templates (Pixal3D/TRELLIS.2, Direct3D-V3, UltraTex,
+Tatami and Depth Anything 3), scene/world-model alternatives, licensing,
+mesh export and local acceptance. This is a reference for local qualification,
+not a new CLI command or an installed model claim.
+
 Plus `video_join.py` (ffmpeg via uv) for post-assembly: `concat`, `trim`, `first-frame`, `last-frame`. PEP 723 inline metadata so `imageio-ffmpeg` pulls itself.
 
 The LTX-2.3 builder uses a **two-pass refine pattern**: coarse 8-step sampler → `LTXVLatentUpsampler` 2× → re-apply image conditioning at strength 1.0 → refine 3-step sampler → decode. Required on the dev-fp8 checkpoint because the distilled LoRA has to be applied explicitly at 0.6 strength — without it the 8-step schedule under-denoises and output is badly blurred. See [`comfyui/references/ltx-prompt-guide.md`](comfyui/references/ltx-prompt-guide.md) for prompt-writing tips.
