@@ -3,7 +3,8 @@ name: comfyui
 description: >
   Generate images and videos using ComfyUI workflows via direct REST API. Use
   when asked to create images, edit photos, generate videos, or run
-  Flux/LTX2/Wan workflows, or extract animated human meshes with SAM 3D Body.
+  Flux/LTX2/Wan workflows, generate 3D props or scene geometry from images,
+  derive PBR materials, or extract animated human meshes with SAM 3D Body.
   Triggers on: generate an image, create a video, SAM 3D Body, motion capture,
   Flux2, MOSS image editing, ComfyUI, text-to-image, image-to-image, image-to-video, scene
   generation, TTS, voice clone, workflow, WebGL-generated spatial video guides,
@@ -13,7 +14,20 @@ description: >
 
 # ComfyUI Skill
 
-Direct ComfyUI REST API access for image and video generation.
+Direct ComfyUI REST API access for image and video generation, with a reference
+route for native 3D workflows.
+
+## Image-to-3D, PBR materials and world geometry
+
+For static props, textured GLB assets, mesh refinement, existing-UV material
+variants, room reconstruction, or street/building generation, read
+[image-to-3D and scene geometry](references/image-to-3d.md). Prefer the native
+Pixal3D/TRELLIS.2 comparison for objects; keep scene reconstruction,
+world generation, and material-only workflows distinct. The reference links
+official workflows and defines backend qualification and engine acceptance.
+No dedicated image-to-3D CLI or tested local GPU profile is currently supplied;
+use a reviewed API graph and the existing queue guard for authorized trials.
+SAM 3D Body remains a separate animated-human capture workflow.
 
 ## Native MOSS Image Editing
 
